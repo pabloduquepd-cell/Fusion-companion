@@ -1778,6 +1778,40 @@ body{background:var(--paper);background-image:none;padding-bottom:calc(104px + e
 .ad-crew-h b{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .ad-crew-r{padding:9px 0;border-top:1px solid var(--line);color:var(--ink-2)}
 .ad-ph{font-weight:800;color:var(--ink)}
+
+/* weekly crew check */
+.cc-card h3{margin-top:2px}
+.cc-k{font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--sky);margin-bottom:4px}
+.cc-help{font-size:13px;line-height:1.5;color:var(--ink-2);margin:0 0 10px}
+.cc-fld{display:block;margin-top:14px}
+.cc-fld>span{display:block;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.cc-fld>span em{font-style:normal;text-transform:none;letter-spacing:0;font-weight:600}
+.cc-fld input{width:100%;min-height:46px;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:600 16px var(--body)}
+.cc-fld input[readonly]{opacity:.75}
+.cc-fld input:focus{outline:2px solid var(--sky);outline-offset:1px}
+.cc-fld small{display:block;font-size:11.5px;line-height:1.45;color:var(--muted);margin-top:5px}
+.cc-row{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.cc-opts{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.cc-opts[data-name=clean],.cc-opts[data-name=org],.cc-opts[data-name=policy]{flex-direction:row}
+.cc-opt{flex:1;text-align:left;padding:12px 13px;border-radius:13px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:48px}
+.cc-opts[data-name=clean] .cc-opt,.cc-opts[data-name=org] .cc-opt,.cc-opts[data-name=policy] .cc-opt{text-align:center;padding:12px 6px}
+.cc-opt b{display:block;font-size:14px}.cc-opt small{display:block;font-size:12px;line-height:1.4;color:var(--muted);margin-top:2px;font-weight:500}
+.cc-opt[aria-checked=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 13%,var(--card));box-shadow:0 0 0 1px var(--c) inset}
+.cc-pass,.cc-ind{--c:#16A34A}.cc-fix{--c:#D97706}.cc-nc{--c:#64748B}.cc-prac{--c:#2563EB}
+div.cc-fix{margin-top:12px;padding:4px 13px 14px;border-radius:14px;border:1px dashed color-mix(in srgb,#D97706 55%,var(--line));background:color-mix(in srgb,#D97706 6%,var(--card))}
+.cc-fix-h{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:color-mix(in srgb,#D97706 75%,var(--ink));margin-top:10px}
+.cc-err{font-size:12.5px;font-weight:700;color:var(--red);margin-top:6px}.cc-err:empty{display:none}
+.cc-bad input,.cc-opts.cc-bad .cc-opt{border-color:var(--red)}
+.cc-err-all{margin:4px 2px 10px;text-align:center}
+.cc-submit{width:100%;min-height:52px;font-size:16px;margin-top:6px}
+.cc-reset{width:100%;margin-top:10px}
+.cc-notice{margin:0 0 14px;padding:12px 14px;border-radius:14px;border:1px solid color-mix(in srgb,#2563EB 40%,var(--line));background:color-mix(in srgb,#2563EB 9%,var(--card));color:var(--ink);font-size:13.5px;line-height:1.5}
+.cc-done{text-align:center}.cc-done .btn-primary,.cc-done .btn-ghost{width:100%;margin-top:10px;text-decoration:none}
+.cc-done-ic{width:56px;height:56px;margin:4px auto 8px;border-radius:50%;display:grid;place-items:center;font-size:28px;font-weight:900;color:#fff;background:#16A34A}
+.cc-h{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;padding:12px 0;border-top:1px solid var(--line);color:var(--ink)}
+.cc-h b{display:block;font-size:14px}.cc-h small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.cc-pills{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.cc-pill{font-size:10.5px;font-weight:800;padding:3px 7px;border-radius:999px;background:color-mix(in srgb,var(--c) 15%,var(--card));color:color-mix(in srgb,var(--c) 70%,var(--ink))}
 </style>
 </head>
 <body>
@@ -5429,6 +5463,81 @@ body{background:var(--paper);background-image:none;padding-bottom:calc(104px + e
     </article>
   </section>
 
+
+  <section class="page" data-page="crew">
+    <div class="page-head"><div>
+      <span class="crumb" data-go="tools">Tools / Weekly Crew Check</span>
+      <h1 class="page-title">Weekly Crew Check</h1>
+      <div class="page-sub">Lead techs · one check per crew and van.</div>
+    </div></div>
+
+    <div class="textile-intro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><div><div class="ti-title">How it works</div><div class="ti-body">Complete one check for your crew and van on your <b>last shift of the week</b>. Report what you checked, the skill you coached, and anything that needs fixing. Your answers save on this phone as you go. <b>Submit</b> opens an email to the office — tap <b>Send</b>.</div></div></div>
+
+    <div class="cc-notice" id="ccExisting" hidden></div>
+
+    <form id="ccForm" novalidate autocomplete="off">
+    <article class="ref-card cc-card">
+      <div class="cc-k">Crew &amp; week</div>
+      <label class="cc-fld" data-f="ccWeek"><span>Week ending (Sunday)</span><input type="date" id="ccWeek"><small>The week you are reporting on, even if you submit Thursday or Friday.</small><div class="cc-err" data-err="ccWeek"></div></label>
+      <label class="cc-fld" data-f="ccLead"><span>Lead tech</span><input type="text" id="ccLead" maxlength="80" placeholder="Your name"><div class="cc-err" data-err="ccLead"></div></label>
+      <div class="cc-row">
+      <label class="cc-fld" data-f="ccCrew"><span>Crew</span><input type="text" id="ccCrew" autocomplete="off" maxlength="160" placeholder="e.g. Crew A" list="ccCrews"><div class="cc-err" data-err="ccCrew"></div></label>
+      <label class="cc-fld" data-f="ccVan"><span>Van</span><input type="text" id="ccVan" autocomplete="off" maxlength="160" placeholder="e.g. Van 2" list="ccVans"><div class="cc-err" data-err="ccVan"></div></label>
+      </div>
+    </article>
+
+    <article class="ref-card cc-card">
+      <div class="cc-k">KPI 5 · Coaching</div><h3>How did coaching go this week?</h3>
+      <div class="cc-opts" data-name="coach" role="radiogroup"><button type="button" role="radio" aria-checked="false" data-v="practicing" class="cc-opt cc-prac"><b>Practicing</b><small>Still needs reminders, help or more practice</small></button><button type="button" role="radio" aria-checked="false" data-v="independent" class="cc-opt cc-ind"><b>Independent</b><small>Did it right with no reminders and can explain how</small></button><button type="button" role="radio" aria-checked="false" data-v="none" class="cc-opt cc-nc"><b>No coaching this week</b><small>No coaching session took place</small></button></div><div class="cc-err" data-err="coach"></div>
+      <div id="ccCoachMore" hidden>
+        <label class="cc-fld" data-f="ccMate"><span>Teammate</span><input type="text" id="ccMate" autocomplete="off" maxlength="160" placeholder="Name" list="ccPeople"><div class="cc-err" data-err="ccMate"></div></label>
+        <label class="cc-fld" data-f="ccSkill"><span>Skill coached</span><input type="text" id="ccSkill" autocomplete="off" maxlength="160" placeholder="e.g. Set up corner guards and wet-floor signs"><small>Short and specific.</small><div class="cc-err" data-err="ccSkill"></div></label>
+        <label class="cc-fld" data-f="ccNext"><span>Next coaching step <em id="ccNextOpt">(optional)</em></span><input type="text" id="ccNext" autocomplete="off" maxlength="160" placeholder="e.g. Next job, they place the guards and signs; you check it"><small><span id="ccNextHint"></span></small><div class="cc-err" data-err="ccNext"></div></label>
+      </div>
+    </article>
+
+    <article class="ref-card cc-card">
+      <div class="cc-k">KPI 8 · Policy compliance</div><h3>Was the weekly policy review completed?</h3>
+      <div class="cc-opts" data-name="policy" role="radiogroup"><button type="button" role="radio" aria-checked="false" data-v="reviewed" class="cc-opt cc-pass"><b>Reviewed</b></button><button type="button" role="radio" aria-checked="false" data-v="nc" class="cc-opt cc-nc"><b>Not Checked</b></button></div><div class="cc-err" data-err="policy"></div>
+      <div id="ccCountWrap" hidden>
+        <label class="cc-fld" data-f="ccCount"><span>Confirmed violations</span><input type="number" id="ccCount" inputmode="numeric" min="0" step="1" placeholder="Enter 0 if none"><small>Count each confirmed incident once. Report details through Fusion’s normal process.</small><div class="cc-err" data-err="ccCount"></div></label>
+      </div>
+    </article>
+
+    <article class="ref-card cc-card">
+      <div class="cc-k">KPI 9 · Cleanliness</div><h3>Did the crew and van pass the cleanliness check?</h3>
+      <p class="cc-help">Check personal hygiene, uniforms, equipment, the cab, the cargo area and the van exterior. A dirty cab or a muddy exterior needs fixing.</p>
+      <div class="cc-opts" data-name="clean" role="radiogroup"><button type="button" role="radio" aria-checked="false" data-v="pass" class="cc-opt cc-pass"><b>Pass</b></button><button type="button" role="radio" aria-checked="false" data-v="fix" class="cc-opt cc-fix"><b>Fix Needed</b></button><button type="button" role="radio" aria-checked="false" data-v="nc" class="cc-opt cc-nc"><b>Not Checked</b></button></div><div class="cc-err" data-err="clean"></div><div class="cc-fix" id="ccCFix" hidden><div class="cc-fix-h">Fix details</div><label class="cc-fld" data-f="ccCWhat"><span>What needs fixing?</span><input type="text" id="ccCWhat" autocomplete="off" maxlength="160" placeholder="e.g. Wash mud off the van and clear cab trash."><div class="cc-err" data-err="ccCWhat"></div></label><label class="cc-fld" data-f="ccCWho"><span>Who will do it?</span><input type="text" id="ccCWho" autocomplete="off" maxlength="160" placeholder="Name" list="ccPeople"><div class="cc-err" data-err="ccCWho"></div></label><label class="cc-fld" data-f="ccCDue"><span>When is it due?</span><input type="date" id="ccCDue"><div class="cc-err" data-err="ccCDue"></div></label></div>
+    </article>
+
+    <article class="ref-card cc-card">
+      <div class="cc-k">KPI 10 · Organization</div><h3>Are tools, hoses, chemicals and supplies secured in their assigned spots?</h3>
+      <p class="cc-help">A place for everything and everything in its place. A loose hose or supplies left out of their assigned spots need fixing.</p>
+      <div class="cc-opts" data-name="org" role="radiogroup"><button type="button" role="radio" aria-checked="false" data-v="pass" class="cc-opt cc-pass"><b>Pass</b></button><button type="button" role="radio" aria-checked="false" data-v="fix" class="cc-opt cc-fix"><b>Fix Needed</b></button><button type="button" role="radio" aria-checked="false" data-v="nc" class="cc-opt cc-nc"><b>Not Checked</b></button></div><div class="cc-err" data-err="org"></div><div class="cc-fix" id="ccOFix" hidden><div class="cc-fix-h">Fix details</div><label class="cc-fld" data-f="ccOWhat"><span>What needs fixing?</span><input type="text" id="ccOWhat" autocomplete="off" maxlength="160" placeholder="e.g. Wash mud off the van and clear cab trash."><div class="cc-err" data-err="ccOWhat"></div></label><label class="cc-fld" data-f="ccOWho"><span>Who will do it?</span><input type="text" id="ccOWho" autocomplete="off" maxlength="160" placeholder="Name" list="ccPeople"><div class="cc-err" data-err="ccOWho"></div></label><label class="cc-fld" data-f="ccODue"><span>When is it due?</span><input type="date" id="ccODue"><div class="cc-err" data-err="ccODue"></div></label></div>
+    </article>
+
+    <div class="cc-err cc-err-all" id="ccErrAll"></div>
+    <button type="submit" class="btn-primary cc-submit" id="ccSubmit">Submit weekly check</button>
+    <button type="button" class="btn-ghost cc-reset" id="ccClear">Clear form</button>
+    </form>
+
+    <article class="ref-card cc-done" id="ccDone" hidden>
+      <div class="cc-done-ic">✓</div>
+      <h3 id="ccDoneT">Check saved</h3>
+      <p class="lead" id="ccDoneS"></p>
+      <p class="cc-help">Your email app should open with the check filled in. <b>Tap Send</b> to deliver it to the office. If it didn’t open, tap the button below.</p>
+      <a class="btn-primary" id="ccMailAgain" href="#">Open email again</a>
+      <button type="button" class="btn-ghost" id="ccEdit">View / edit this check</button>
+      <button type="button" class="btn-ghost" id="ccNew">Start a new check</button>
+    </article>
+
+    <article class="ref-card" id="ccHistCard" hidden>
+      <h3>My submitted checks</h3><p class="lead">Saved on this phone. Tap one to view or edit.</p>
+      <div id="ccHist"></div>
+    </article>
+    <datalist id="ccCrews"></datalist><datalist id="ccVans"></datalist><datalist id="ccPeople"></datalist>
+  </section>
+
   <!-- ========== ME ========== -->
   <section class="page" data-page="me">
     <div class="me-card">
@@ -5549,7 +5658,7 @@ body{background:var(--paper);background-image:none;padding-bottom:calc(104px + e
 
 <script>
 /* ---------- NAVIGATION ---------- */
-const NAV_OF={home:'home',guides:'guides',training:'training',tools:'tools',me:'me',manager:'me',dilution:'tools',lesson:'training',study:'training',exam:'training',cert:'training',refs:'training'};
+const NAV_OF={home:'home',guides:'guides',training:'training',tools:'tools',me:'me',manager:'me',dilution:'tools',crew:'tools',lesson:'training',study:'training',exam:'training',cert:'training',refs:'training'};
 function goto(pageId, opts){
   opts=opts||{};
   document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active', p.dataset.page===pageId));
@@ -5758,6 +5867,7 @@ const IC={
   van:'<path d="M1 6h13v10H1z"/><path d="M14 9h4l3 3v4h-7"/><circle cx="5.5" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/>',
   est:'<rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><path d="M12 11s-3 3.2-3 5a3 3 0 006 0c0-1.8-3-5-3-5z"/>',
   dry:'<rect x="3" y="4" width="18" height="17" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/><path d="M12 12s-2.5 2.6-2.5 4a2.5 2.5 0 005 0c0-1.4-2.5-4-2.5-4z"/>',
+  crew:'<path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 14l2 2 4-4"/>',
   calc:'<path d="M9 3h6M10 3v6l-5.5 9.5A2 2 0 006.2 21h11.6a2 2 0 001.7-2.5L14 9V3"/><path d="M7 15h10"/>',
   cert:'<circle cx="12" cy="8" r="6"/><path d="M8.5 13.5L7 22l5-3 5 3-1.5-8.5"/>'
 };
@@ -5778,6 +5888,7 @@ const TOOLS=[
  {k:'dry',name:'Dry Log',desc:'Daily moisture readings for water jobs',c:'#2563EB',url:'https://fusiondrylog.vercel.app/'},
  {k:'est',name:'Pocket Estimator',desc:'On-site water damage estimate',c:'#0891B2',url:'https://wrtestimator.vercel.app/'},
  {k:'calc',name:'Dilution Calculator',desc:'Concentrate for any sprayer or tank',c:'#9333EA',page:'dilution'},
+ {k:'crew',name:'Weekly Crew Check',desc:'Lead techs · coaching, policy, cleanliness & organization',c:'#16A34A',page:'crew'},
  {k:'van',name:'Van Maintenance',desc:'Daily van, tools & supplies check',c:'#475569',url:'https://vehiclecheck-eight.vercel.app/'}];
 
 /* ---------- training program ---------- */
@@ -6197,5 +6308,202 @@ renderAll();
 })();
 </script>
 
+
+<script>
+/* ===== Weekly Crew Check ===== */
+(function(){
+const TO='pablo@fusioncrsfl.com';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const form=$('#ccForm'); if(!form) return;
+const sess=()=>(window.FCAuth&&FCAuth.session())||null;
+const who=()=>{const s=sess();return (s&&s.email)||'guest';};
+const K=k=>k+':'+who();
+const get=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(K(k)));return v==null?d:v}catch(e){return d}};
+const put=(k,v)=>{try{localStorage.setItem(K(k),JSON.stringify(v))}catch(e){}};
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate());
+const todayCT=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+function sundayOf(s){ const d=new Date(s+'T12:00:00Z'); if(isNaN(d)) return ''; d.setUTCDate(d.getUTCDate()+((7-d.getUTCDay())%7)); return iso(d); }
+const nice=s=>{ if(!s) return ''; const d=new Date(s+'T12:00:00Z'); return d.toLocaleDateString('en-US',{timeZone:'UTC',weekday:'short',month:'short',day:'numeric',year:'numeric'}); };
+const LBL={practicing:'Practicing',independent:'Independent',none:'No coaching this week',reviewed:'Reviewed',nc:'Not Checked',pass:'Pass',fix:'Fix Needed'};
+const C={pass:'#16A34A',independent:'#16A34A',reviewed:'#16A34A',fix:'#D97706',practicing:'#2563EB',nc:'#64748B',none:'#64748B'};
+const IDS=['ccWeek','ccLead','ccCrew','ccVan','ccMate','ccSkill','ccNext','ccCount','ccCWhat','ccCWho','ccCDue','ccOWhat','ccOWho','ccODue'];
+let ch={coach:'',policy:'',clean:'',org:''}, editing=null, lastRec=null;
+
+function leadName(){ const s=sess(); return (s&&s.name)||''; }
+function setChoice(name,v,silent){
+  ch[name]=v||'';
+  $$('.cc-opts[data-name="'+name+'"] .cc-opt').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.v===v)));
+  sync(silent);
+}
+function clearF(ids){ ids.forEach(id=>{ const el=$('#'+id); if(el) el.value=''; }); }
+function sync(silent){
+  const c=ch.coach, on=c==='practicing'||c==='independent';
+  $('#ccCoachMore').hidden=!on; if(!on && !silent) clearF(['ccMate','ccSkill','ccNext']);
+  $('#ccNextOpt').textContent=c==='practicing'?'':'(optional)';
+  $('#ccNextHint').textContent=c==='independent'?'Suggestion: when ready, have them show the skill to another teammate.':'';
+  const rv=ch.policy==='reviewed'; $('#ccCountWrap').hidden=!rv; if(!rv && !silent) clearF(['ccCount']);
+  [['clean','ccC'],['org','ccO']].forEach(([n,p])=>{ const f=ch[n]==='fix'; $('#'+p+'Fix').hidden=!f;
+    if(f && !$('#'+p+'Who').value) $('#'+p+'Who').value=$('#ccLead').value;
+    if(!f && !silent) clearF([p+'What',p+'Who',p+'Due']); });
+}
+function read(){
+  const v=id=>($('#'+id).value||'').trim(), o={};
+  IDS.forEach(id=>o[id]=v(id)); Object.assign(o,ch); return o;
+}
+function write(o){
+  IDS.forEach(id=>{ $('#'+id).value=o[id]||''; });
+  ['coach','policy','clean','org'].forEach(n=>setChoice(n,o[n]||'',true));
+}
+const keyOf=o=>[o.ccWeek,o.ccCrew.toLowerCase(),o.ccVan.toLowerCase()].join('|');
+
+/* errors */
+function clearErr(){ $$('.cc-err').forEach(e=>e.textContent=''); $$('.cc-bad').forEach(e=>e.classList.remove('cc-bad')); }
+function err(id,msg,list){ const e=$('[data-err="'+id+'"]'); if(e) e.textContent=msg; const w=$('[data-f="'+id+'"]')||$('.cc-opts[data-name="'+id+'"]'); if(w) w.classList.add('cc-bad'); list.push(w); }
+function validate(o){
+  clearErr(); const bad=[];
+  if(!o.ccWeek) err('ccWeek','Pick the week-ending date.',bad);
+  if(!o.ccLead) err('ccLead','Enter the lead tech’s name.',bad);
+  if(!o.ccCrew) err('ccCrew','Enter the crew.',bad);
+  if(!o.ccVan) err('ccVan','Enter the van.',bad);
+  if(!o.coach) err('coach','Choose a coaching result.',bad);
+  if(o.coach==='practicing'||o.coach==='independent'){
+    if(!o.ccMate) err('ccMate','Who did you coach?',bad);
+    if(!o.ccSkill) err('ccSkill','What skill did you coach?',bad);
+    if(o.coach==='practicing'&&!o.ccNext) err('ccNext','Practicing needs a next coaching step.',bad);
+  }
+  if(!o.policy) err('policy','Choose Reviewed or Not Checked.',bad);
+  if(o.policy==='reviewed' && !/^\d+$/.test(o.ccCount)) err('ccCount','Enter a whole number. Enter 0 if the review found none.',bad);
+  [['clean','ccC','cleanliness'],['org','ccO','organization']].forEach(([n,p,w])=>{
+    if(!o[n]) err(n,'Choose a '+w+' result.',bad);
+    if(o[n]==='fix'){ if(!o[p+'What']) err(p+'What','Describe what needs fixing.',bad);
+      if(!o[p+'Who']) err(p+'Who','Who will do it?',bad);
+      if(!o[p+'Due']) err(p+'Due','Pick a due date.',bad); }
+  });
+  $('#ccErrAll').textContent=bad.length?'Please fix the '+bad.length+' highlighted item'+(bad.length>1?'s':'')+' above.':'';
+  if(bad[0]) bad[0].scrollIntoView({behavior:'smooth',block:'center'});
+  return !bad.length;
+}
+
+/* email */
+function mailBody(r){
+  const L=[], o=r.data;
+  L.push('FUSION WEEKLY CREW CHECK'+(r.version>1?' (UPDATED, version '+r.version+')':''));
+  L.push('');
+  L.push('Week ending: '+nice(o.ccWeek));
+  L.push('Crew: '+o.ccCrew+'   Van: '+o.ccVan);
+  L.push('Lead tech: '+o.ccLead+(r.email&&r.email!=='guest'?' ('+r.email+')':''));
+  L.push('Submitted: '+new Date(r.submittedAt).toLocaleString('en-US',{timeZone:'America/Chicago',dateStyle:'medium',timeStyle:'short'})+' CT');
+  L.push('');
+  L.push('KPI 5 COACHING: '+LBL[o.coach]);
+  if(o.coach!=='none'){ L.push('  Teammate: '+o.ccMate); L.push('  Skill coached: '+o.ccSkill); if(o.ccNext) L.push('  Next step: '+o.ccNext); }
+  L.push('');
+  L.push('KPI 8 POLICY: '+(o.policy==='reviewed'?'Reviewed, '+o.ccCount+' confirmed violation'+(o.ccCount==='1'?'':'s'):'NOT CHECKED (count blank)'));
+  L.push('');
+  L.push('KPI 9 CLEANLINESS: '+LBL[o.clean].toUpperCase());
+  if(o.clean==='fix'){ L.push('  Fix: '+o.ccCWhat); L.push('  Owner: '+o.ccCWho+'   Due: '+nice(o.ccCDue)); }
+  L.push('');
+  L.push('KPI 10 ORGANIZATION: '+LBL[o.org].toUpperCase());
+  if(o.org==='fix'){ L.push('  Fix: '+o.ccOWhat); L.push('  Owner: '+o.ccOWho+'   Due: '+nice(o.ccODue)); }
+  L.push(''); L.push('Sent from Fusion Companion');
+  return L.join('\n');
+}
+function mailto(r){
+  const o=r.data, flags=[o.clean==='fix'||o.org==='fix'?'FIX NEEDED':'', [o.clean,o.org,o.policy].includes('nc')?'NOT CHECKED':''].filter(Boolean);
+  const subj='Weekly Crew Check · '+o.ccCrew+' · '+o.ccVan+' · Week ending '+nice(o.ccWeek)+(flags.length?' · '+flags.join(' · '):'')+(r.version>1?' · UPDATED':'');
+  return 'mailto:'+TO+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(mailBody(r));
+}
+
+/* storage */
+const recs=()=>get('fc_crewcheck',{});
+function remember(o){
+  const m=get('fc_ccmem',{crews:[],vans:[],people:[]});
+  const add=(a,v)=>{ if(v && !a.some(x=>x.toLowerCase()===v.toLowerCase())) a.unshift(v); return a.slice(0,12); };
+  m.crews=add(m.crews,o.ccCrew); m.vans=add(m.vans,o.ccVan);
+  [o.ccMate,o.ccCWho,o.ccOWho].forEach(p=>m.people=add(m.people,p));
+  put('fc_ccmem',m); fillLists();
+}
+function fillLists(){
+  const m=get('fc_ccmem',{crews:[],vans:[],people:[]});
+  $('#ccCrews').innerHTML=m.crews.map(v=>'<option value="'+esc(v)+'">').join('');
+  $('#ccVans').innerHTML=m.vans.map(v=>'<option value="'+esc(v)+'">').join('');
+  $('#ccPeople').innerHTML=m.people.map(v=>'<option value="'+esc(v)+'">').join('');
+}
+function saveDraft(){ if(!$('#ccDone').hidden) return; put('fc_ccdraft',{o:read(),editing}); }
+function checkExisting(){
+  const o=read(), n=$('#ccExisting');
+  if(!o.ccWeek||!o.ccCrew||!o.ccVan){ n.hidden=true; return; }
+  const r=recs()[keyOf(o)];
+  if(r && editing!==keyOf(o)){
+    n.innerHTML='<b>Already submitted</b> for '+esc(o.ccCrew)+' · '+esc(o.ccVan)+' · week ending '+esc(nice(o.ccWeek))+' on '+esc(new Date(r.submittedAt).toLocaleString('en-US',{dateStyle:'medium',timeStyle:'short'}))+'. <button type="button" class="btn-ghost" id="ccOpenEx" style="margin-top:8px;width:100%">Open that check</button>';
+    n.hidden=false; $('#ccOpenEx').onclick=()=>openRec(keyOf(o));
+  } else if(r){ n.innerHTML='<b>Editing a submitted check.</b> Submitting again sends the office an updated copy and keeps the same record.'; n.hidden=false; }
+  else n.hidden=true;
+}
+function openRec(k){
+  const r=recs()[k]; if(!r) return;
+  editing=k; write(r.data); $('#ccDone').hidden=true; form.hidden=false; clearErr(); checkExisting(); saveDraft();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function renderHist(){
+  const all=Object.values(recs()).sort((a,b)=>(b.data.ccWeek+b.submittedAt).localeCompare(a.data.ccWeek+a.submittedAt));
+  $('#ccHistCard').hidden=!all.length;
+  $('#ccHist').innerHTML=all.slice(0,20).map(r=>{ const o=r.data;
+    const pill=(t,v)=>'<span class="cc-pill" style="--c:'+(C[v]||'#64748B')+'">'+t+'</span>';
+    return '<button type="button" class="cc-h" data-k="'+esc(r.key)+'"><span><b>'+esc(o.ccCrew)+' · '+esc(o.ccVan)+'</b><small>Week ending '+esc(nice(o.ccWeek))+' · sent '+esc(new Date(r.submittedAt).toLocaleDateString('en-US',{month:'short',day:'numeric'}))+(r.version>1?' · v'+r.version:'')+'</small></span><span class="cc-pills">'+pill('Clean: '+LBL[o.clean],o.clean)+pill('Org: '+LBL[o.org],o.org)+'</span></button>'; }).join('');
+}
+$('#ccHist').addEventListener('click',e=>{ const b=e.target.closest('.cc-h'); if(b) openRec(b.dataset.k); });
+
+/* submit (repeat taps reuse the same record) */
+let busy=false;
+form.addEventListener('submit',e=>{
+  e.preventDefault(); if(busy) return;
+  const o=read(); if(!validate(o)) return;
+  busy=true; setTimeout(()=>busy=false,1500);
+  const all=recs(), k=keyOf(o), prev=all[k];
+  if(editing && editing!==k && all[editing]) delete all[editing];
+  const same=prev && JSON.stringify(prev.data)===JSON.stringify(o);
+  const r={key:k,data:o,email:who(),submittedAt:same?prev.submittedAt:new Date().toISOString(),firstSubmittedAt:prev?prev.firstSubmittedAt||prev.submittedAt:new Date().toISOString(),version:prev?(same?prev.version:prev.version+1):1};
+  all[k]=r; put('fc_crewcheck',all); lastRec=r; editing=k; remember(o);
+  try{ localStorage.removeItem(K('fc_ccdraft')); }catch(_){}
+  const url=mailto(r); $('#ccMailAgain').href=url;
+  $('#ccDoneT').textContent=r.version>1?'Updated check saved':'Weekly check saved';
+  $('#ccDoneS').innerHTML='<b>'+esc(o.ccCrew)+' · '+esc(o.ccVan)+'</b><br>Week ending '+esc(nice(o.ccWeek));
+  form.hidden=true; $('#ccExisting').hidden=true; $('#ccDone').hidden=false; renderHist();
+  window.scrollTo({top:0,behavior:'smooth'});
+  window.location.href=url;
+});
+$('#ccEdit').onclick=()=>{ if(lastRec) openRec(lastRec.key); };
+function fresh(){
+  editing=null; write({ccWeek:sundayOf(todayCT()),ccLead:leadName()});
+  const m=get('fc_ccmem',{crews:[],vans:[]}); if(m.crews[0]) $('#ccCrew').value=m.crews[0]; if(m.vans[0]) $('#ccVan').value=m.vans[0];
+  clearErr(); $('#ccErrAll').textContent=''; $('#ccDone').hidden=true; form.hidden=false; checkExisting(); saveDraft();
+}
+$('#ccNew').onclick=()=>{ fresh(); window.scrollTo({top:0,behavior:'smooth'}); };
+$('#ccClear').onclick=()=>{ try{localStorage.removeItem(K('fc_ccdraft'))}catch(_){}; fresh(); };
+
+/* inputs */
+form.addEventListener('click',e=>{ const b=e.target.closest('.cc-opt'); if(!b) return;
+  const g=b.closest('.cc-opts'); setChoice(g.dataset.name,b.dataset.v);
+  g.classList.remove('cc-bad'); const er=$('[data-err="'+g.dataset.name+'"]'); if(er) er.textContent=''; saveDraft(); });
+form.addEventListener('input',e=>{ const f=e.target.closest('.cc-fld'); if(f){ f.classList.remove('cc-bad'); const er=f.querySelector('.cc-err'); if(er) er.textContent=''; } saveDraft(); });
+form.addEventListener('change',e=>{
+  if(e.target.id==='ccWeek' && e.target.value){ const s=sundayOf(e.target.value); if(s!==e.target.value) e.target.value=s; }
+  if(e.target.id==='ccCount' && e.target.value!=='') e.target.value=String(Math.max(0,Math.floor(+e.target.value)));
+  if(['ccWeek','ccCrew','ccVan'].includes(e.target.id)) checkExisting(); saveDraft(); });
+
+function init(){
+  fillLists(); renderHist();
+  const lead=$('#ccLead'), nm=leadName(); lead.readOnly=!!nm;
+  const d=get('fc_ccdraft',null);
+  if(d&&d.o){ editing=d.editing||null; write(d.o); if(nm) lead.value=nm; if(!d.o.ccWeek) $('#ccWeek').value=sundayOf(todayCT()); checkExisting(); }
+  else fresh();
+}
+init();
+document.addEventListener('fc:user',()=>{ editing=null; init(); });
+document.addEventListener('fc:page',e=>{ if(e.detail==='crew'){ const nm=leadName(); if(nm){ $('#ccLead').value=nm; $('#ccLead').readOnly=true; } renderHist(); } });
+})();
+</script>
 </body>
 </html>

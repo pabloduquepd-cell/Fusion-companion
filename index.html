@@ -1888,6 +1888,34 @@ div.cc-fix{margin-top:12px;padding:4px 13px 14px;border-radius:14px;border:1px d
 .ch-def{margin-top:10px;padding:11px 13px;border-radius:13px;border:1.5px solid #EA580C;background:color-mix(in srgb,#EA580C 11%,var(--card));font-size:13px;line-height:1.5;color:var(--ink)}
 .ch-def>b{color:color-mix(in srgb,#EA580C 80%,var(--ink))}
 .ch-deflink{display:block;margin-top:6px;font-weight:800;font-size:12.5px;color:var(--sky)}
+
+/* equipment-first cheat sheets */
+.eq-q{font-family:var(--display);font-weight:900;font-size:19px;color:var(--ink);margin:4px 2px 10px}
+.eq-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.eq-tile{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;padding:14px 10px 13px;border-radius:18px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.eq-tile svg{width:72px;height:72px}
+.eq-tile b{font-size:14.5px;line-height:1.2}.eq-tile small{font-size:11.5px;color:var(--muted);line-height:1.3}
+.eq-tile:active{transform:scale(.98)}
+.sh-head{display:flex;align-items:center;gap:12px;margin:4px 0 10px}
+.sh-head svg{width:64px;height:64px;flex:0 0 64px;padding:4px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.sh-head h2{font-family:var(--display);font-size:21px;margin:0;color:var(--ink)}.sh-head small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.sh-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 12px}
+.sh-steps div{padding:9px 8px;border-radius:12px;background:color-mix(in srgb,#2563EB 9%,var(--card));border:1px solid color-mix(in srgb,#2563EB 25%,var(--card));font-size:12px;line-height:1.35;color:var(--ink);text-align:center}
+.sh-steps b{display:block;font:900 16px var(--display);color:#2563EB}
+.sh-seg{display:flex;gap:6px;margin:0 0 12px;flex-wrap:wrap}
+.sh-seg button{flex:1;min-width:90px;padding:10px 8px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:800;font-size:13px;color:var(--ink-2)}
+.sh-seg button.on{border-color:#2563EB;background:color-mix(in srgb,#2563EB 13%,var(--card));color:var(--ink)}
+.sh-seg .tipy::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#FACC15;border:1px solid #A16207;margin-right:6px;vertical-align:-1px}
+.sh-grp{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:16px 2px 7px}
+.sh-row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 13px;margin-bottom:7px;border-radius:15px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.sh-row .sh-n{flex:1;min-width:0}.sh-row .sh-n b{display:block;font-size:14.5px}.sh-row .sh-n small{display:block;font-size:12px;line-height:1.4;color:var(--muted);margin-top:2px}
+.sh-amt{flex:0 0 auto;text-align:right;max-width:52%}
+.sh-amt b{display:block;font:900 20px var(--display);color:var(--ink);line-height:1.1}
+.sh-amt small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+.sh-row.warn{border-left:4px solid #E11D48}.sh-row.waste{border-left:4px solid #7C5A3C}
+.sh-tag{display:inline-block;margin:4px 5px 0 0;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;background:color-mix(in srgb,#E11D48 14%,var(--card));color:color-mix(in srgb,#E11D48 75%,var(--ink))}
+.sh-tag.fu{background:color-mix(in srgb,#64748B 14%,var(--card));color:var(--ink-2)}
+.sh-more{width:100%;margin-top:8px}
 </style>
 </head>
 <body>
@@ -5542,13 +5570,25 @@ div.cc-fix{margin-top:12px;padding:4px 13px 14px;border-radius:14px;border:1px d
     <div class="page-head"><div>
       <span class="crumb" data-go="tools">Tools / Chemicals &amp; Dilution</span>
       <h1 class="page-title">Chemicals &amp; Dilution</h1>
-      <div class="page-sub">Pick the product, pick how you’re applying it, get the exact mix. Rates come from current manufacturer labels.</div>
+      <div class="page-sub">Pick the sprayer in your hand — get the exact amount. Rates come from the manufacturer labels.</div>
     </div></div>
-    <div class="ch-top">
+    
+    <div id="chEqWrap">
+      <div class="eq-q">What are you mixing in?</div>
+      <div class="eq-grid">
+        <button class="eq-tile" data-eq="bottle"><svg viewBox="0 0 80 80" aria-hidden="true"><rect x="27" y="30" width="26" height="42" rx="7" fill="#2563EB"/><rect x="31" y="40" width="18" height="16" rx="3" fill="#fff" opacity=".9"/><text x="40" y="51.5" text-anchor="middle" font-size="7" font-weight="800" fill="#2563EB" font-family="system-ui">32 oz</text><rect x="33" y="22" width="14" height="9" rx="2" fill="#1E3A8A"/><path d="M36 22V14h20v6h-6" fill="none" stroke="#1E3A8A" stroke-width="4" stroke-linejoin="round"/><path d="M40 18v9" stroke="#1E3A8A" stroke-width="3"/><circle cx="62" cy="20" r="2" fill="#93C5FD"/><circle cx="67" cy="16" r="1.6" fill="#93C5FD"/><circle cx="67" cy="24" r="1.6" fill="#93C5FD"/></svg><b>32 oz pump sprayer</b><small>Hand sprayer</small></button>
+        <button class="eq-tile" data-eq="hydro"><svg viewBox="0 0 80 80" aria-hidden="true"><rect x="10" y="38" width="30" height="34" rx="6" fill="#E5E7EB" stroke="#94A3B8" stroke-width="2"/><rect x="10" y="50" width="30" height="22" rx="5" fill="#60A5FA" opacity=".55"/><text x="25" y="47" text-anchor="middle" font-size="6.5" font-weight="800" fill="#334155" font-family="system-ui">5 QT</text><path d="M25 38V28h22" fill="none" stroke="#334155" stroke-width="4"/><rect x="44" y="22" width="24" height="10" rx="3" fill="#EA580C"/><path d="M52 32l-4 16h8l3-16" fill="#C2410C"/><path d="M68 27h6" stroke="#334155" stroke-width="3"/><circle cx="76" cy="27" r="3.2" fill="#FACC15" stroke="#A16207" stroke-width="1"/><path d="M30 28c0-8 10-12 20-12" fill="none" stroke="#64748B" stroke-width="3" stroke-dasharray="2 3"/></svg><b>Hydro-Force</b><small>Injection sprayer · 5 qt jug</small></button>
+        <button class="eq-tile" data-eq="portable"><svg viewBox="0 0 80 80" aria-hidden="true"><rect x="14" y="16" width="52" height="50" rx="9" fill="#475569"/><rect x="19" y="22" width="20" height="30" rx="4" fill="#3B82F6"/><rect x="41" y="22" width="20" height="30" rx="4" fill="#7C5A3C"/><text x="29" y="39" text-anchor="middle" font-size="5" font-weight="800" fill="#fff" font-family="system-ui">CLEAN</text><text x="51" y="39" text-anchor="middle" font-size="5" font-weight="800" fill="#fff" font-family="system-ui">WASTE</text><circle cx="24" cy="70" r="5" fill="#1E293B"/><circle cx="56" cy="70" r="5" fill="#1E293B"/><path d="M40 16V8h18" fill="none" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/></svg><b>Portable extractor</b><small>Clean tank + waste tank</small></button>
+        <button class="eq-tile" data-eq="more"><svg viewBox="0 0 80 80" aria-hidden="true"><rect x="12" y="14" width="24" height="24" rx="6" fill="#94A3B8"/><rect x="44" y="14" width="24" height="24" rx="6" fill="#94A3B8"/><rect x="12" y="46" width="24" height="24" rx="6" fill="#94A3B8"/><rect x="44" y="46" width="24" height="24" rx="6" fill="#2563EB"/><path d="M56 52v12M50 58h12" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg><b>All products</b><small>Other sizes · truck mount · spotters</small></button>
+      </div>
+    </div>
+    <div id="chSheet" hidden></div>
+    <div class="ch-top" hidden>
       <input type="search" id="chQ" placeholder="Search products — e.g. rinse, urine, wool" autocomplete="off">
+      <button class="ch-back" id="chHome" type="button">‹ Pick a sprayer instead</button>
       <div class="chips ch-cats" id="chCats"><button data-c="all" class="on">All</button><button data-c="portable">Portable</button><button data-c="carpet">Carpet</button><button data-c="upholstery">Upholstery</button><button data-c="rugs">Rugs</button><button data-c="tile">Tile</button><button data-c="spotting">Spotting</button><button data-c="custom">Custom mix</button></div>
     </div>
-    <div id="chList"></div>
+    <div id="chList" hidden></div>
     <article class="ref-card ch-detail" id="chDetail" hidden></article>
     <article class="ref-card calc" id="chCustom" hidden><h3 style="margin-top:0">Custom mix</h3><p class="lead">For a product that isn’t listed. Enter the rate from the jug.</p>
       <div class="seg" id="dlMode"><button class="on" data-m="oz">oz per gallon</button><button data-m="ratio">Ratio 1 : X</button></div>
@@ -6685,7 +6725,7 @@ function out(m){
 }
 function detail(){
   const p=cur, m=p.m[mi], fb=FIB[p.fib];
-  let h='<button class="ch-back" id="chBack">‹ All chemicals</button>';
+  let h='<button class="ch-back" id="chBack">‹ '+(from?'Back to the list':'All chemicals')+'</button>';
   h+='<div class="ch-brand">'+esc(p.brand)+' · '+esc(p.kind)+' · '+esc(p.form)+'</div><h2>'+esc(p.name)+'</h2>';
   h+='<div class="ch-badges">'+(p.ph&&p.ph!=='—'?'<span class="ch-b">pH '+esc(p.ph)+'</span>':'')+'<span class="ch-b" style="--c:'+fb[1]+'">'+fb[0]+'</span>'+p.cats.map(c=>'<span class="ch-b" style="--c:'+CAT[c][1]+'">'+CAT[c][0]+'</span>').join('')+'</div>';
   h+='<p class="ch-use">'+esc(p.use)+'</p>';
@@ -6703,8 +6743,10 @@ function detail(){
   if(p.src) h+='<a class="ch-src" href="'+esc(p.src)+'" target="_blank" rel="noopener">Manufacturer label / product page ↗</a>';
   $('#chDetail').innerHTML=h;
 }
-function open(id){ cur=P.find(p=>p.id===id); if(!cur) return; mi=0; detail(); $('#chDetail').hidden=false; $('#chList').hidden=true; $('.ch-top').hidden=true; $('#chCustom').hidden=true; window.scrollTo({top:0}); }
-function close(){ $('#chDetail').hidden=true; $('#chList').hidden=false; $('.ch-top').hidden=false; $('#chCustom').hidden=cat!=='custom'; list(); }
+let from=null;
+function openAt(id,ml,oz,eqv){ from=eqv||null; cur=P.find(p=>p.id===id); if(!cur) return; const k=cur.m.findIndex(x=>x.l===ml); mi=k<0?0:k; if(oz) cont=oz; detail(); $('#chDetail').hidden=false; $('#chList').hidden=true; $('.ch-top').hidden=true; $('#chCustom').hidden=true; $('#chSheet').hidden=true; $('#chEqWrap').hidden=true; window.scrollTo({top:0}); }
+function open(id){ from=null; cur=P.find(p=>p.id===id); if(!cur) return; mi=0; detail(); $('#chDetail').hidden=false; $('#chList').hidden=true; $('.ch-top').hidden=true; $('#chCustom').hidden=true; window.scrollTo({top:0}); }
+function close(){ if(from){ const f=from; from=null; $('#chDetail').hidden=true; $('#chSheet').hidden=false; window.scrollTo({top:0}); return; } $('#chDetail').hidden=true; $('#chList').hidden=false; $('.ch-top').hidden=false; $('#chCustom').hidden=cat!=='custom'; list(); }
 $('#chList').addEventListener('click',e=>{ const b=e.target.closest('.ch-item'); if(b) open(b.dataset.id); });
 $('#chDetail').addEventListener('click',e=>{
   if(e.target.closest('#chBack')) return close();
@@ -6717,17 +6759,114 @@ $('#chDetail').addEventListener('change',e=>{
   if(e.target.id==='chOz'){ const v=parseFloat(e.target.value); if(v>0){ cont=v; try{localStorage.setItem('fc_chcont',cont)}catch(_){}; } detail(); }
   if(e.target.id==='chGal'){ const v=parseFloat(e.target.value); if(v>0){ big=v; try{localStorage.setItem('fc_chbig',big)}catch(_){}; } detail(); }
 });
+$('#chHome').addEventListener('click',()=>FCChem.home&&FCChem.home());
 $('#chCats').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; cat=b.dataset.c;
   $$('#chCats button').forEach(x=>x.classList.toggle('on',x===b)); $('#chCustom').hidden=cat!=='custom'; list(); });
 $('#chQ').addEventListener('input',()=>{ if(cat==='custom'){ cat='all'; $$('#chCats button').forEach(x=>x.classList.toggle('on',x.dataset.c==='all')); $('#chCustom').hidden=true; } list(); });
 document.addEventListener('fc:page',e=>{ if(e.detail==='dilution' && !$('#chDetail').hidden) {} });
-window.FCChem={open,P};
+window.FCChem={open,openAt,P};
 list();
 })();
 </script>
 
 <script>
-document.addEventListener('click',e=>{ const b=e.target.closest('[data-chem]'); if(!b||!window.FCChem) return; e.preventDefault(); goto('dilution'); setTimeout(()=>FCChem.open(b.dataset.chem),30); });
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-chem]'); if(!b||!window.FCChem) return; e.preventDefault(); window.__chDeep=true; goto('dilution'); setTimeout(()=>FCChem.open(b.dataset.chem),30); });
+</script>
+
+<script>
+/* ===== Equipment-first cheat sheets ===== */
+(function(){
+if(!window.FCChem||!document.getElementById('chSheet')) return;
+const P=FCChem.P, $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const get=id=>P.find(p=>p.id===id);
+const meth=(p,l)=>p&&p.m.find(x=>x.l===l);
+function frac(n){ if(n>=20) return String(Math.round(n)); const w=Math.floor(n), q=Math.round((n-w)*4); const F=['','¼','½','¾']; if(q===4) return String(w+1); return (w?String(w):'')+(F[q]||'') || '0'; }
+function kit(oz){ if(oz<2){ return frac(oz*2)+' tbsp'; } return Math.round(oz*29.57)+' ml'; }
+const SV={};
+$$('.eq-tile').forEach(t=>SV[t.dataset.eq]=t.querySelector('svg').outerHTML);
+/* rows: [group, productId, methodLabel, extra] */
+const BOTTLE=[
+ ['Carpet prespray','blacklabel','Pump-up · normal','Normal soil'],['Carpet prespray','10k','Pump-up · normal','Normal soil'],['Carpet prespray','10k','Pump-up · heavy','Heavy soil'],
+ ['Urine','usor','Pump-up · normal','Fill the rest with water. Not on wool.'],['Urine','uneut','Pump or electric sprayer'],
+ ['Boosters — add to prespray already in the bottle','citsolv','Pump-up booster'],['Boosters — add to prespray already in the bottle','frog','Booster · pump-up'],
+ ['Rinse','tfr','Portable extractor'],['Rinse','afr','Portable extractor'],['Rinse','fneut','Fusion rate · sprayer'],
+ ['Upholstery','uphpre','Pump-up'],['Upholstery','revive','Sprayer · light → heavy','Light soil → heavy soil'],
+ ['Rugs & protector','o2','Fringe cleaner','Fringe — 15 min dwell, then rinse'],['Rugs & protector','maxadv','Standard (low moisture)'],['Rugs & protector','maxwool','Sprayer','Wool only'],
+ ['Tile & grout','power12','Restoration (heavy)','Heavy / restoration'],['Tile & grout','power12','Cleaning (routine)','Routine cleaning'],['Tile & grout','viperrenew','Cleaning','Porcelain & ceramic ONLY']];
+const HY8=[ // yellow tip 1:8 — TMF "8:1 inline" amounts, per full jug
+ ['Carpet prespray','blacklabel','8:1 inline · normal','Normal soil'],['Carpet prespray','blacklabel','8:1 inline · heavy','Heavy soil'],
+ ['Carpet prespray','10k','8:1 inline · normal','Normal soil'],['Carpet prespray','10k','8:1 inline · heavy','Heavy soil'],
+ ['Upholstery','uphpre','Injection sprayer','3 qt product, fill the jug with water'],['Urine','usor','8:1 inline · normal','Fill the jug with USOR — no water. Not on wool.'],
+ ['Boosters — add to the prespray in the jug','citsolv','Inline booster'],['Boosters — add to the prespray in the jug','frog','Booster · 8:1 inline'],['Boosters — add to the prespray in the jug','grout','Carpet booster · inline'],['Boosters — add to the prespray in the jug','o2','Inline booster'],['Boosters — add to the prespray in the jug','usor','Booster · 8:1 inline','Urine booster'],['Boosters — add to the prespray in the jug','citpro','Inline injection']];
+const HY4=[ // tip out 1:4 — TMF "4:1 inline" amounts
+ ['Carpet prespray','blacklabel','4:1 inline · normal','Normal soil'],['Carpet prespray','blacklabel','4:1 inline · heavy','Heavy soil'],
+ ['Carpet prespray','10k','4:1 inline · normal','Normal soil'],['Carpet prespray','10k','4:1 inline · heavy','Heavy soil'],
+ ['Urine','usor','4:1 inline · normal','1 gal USOR, top off with water. Not on wool.'],
+ ['Boosters — add to the prespray in the jug','frog','Booster · 4:1 inline'],['Boosters — add to the prespray in the jug','usor','Booster · 4:1 inline','Urine booster']];
+let eq=null, tip='8', tank=+(localStorage.getItem('fc_tank')||10)||10;
+
+function amtFor(m,oz){ // oz = container size in fl oz
+  if(m.k==='rtu') return {b:'Straight',s:'no water'};
+  if(m.k==='fixed'){ const a=m.amt.replace('1 gallon','1 gal').replace('1.25 gallons','Full jug'); return {b:a,s:''}; }
+  if(m.k==='ozgal'){ const a=m.lo*oz/128, b=(m.hi||m.lo)*oz/128; return {b:(m.hi?frac(a)+'–'+frac(b):frac(a))+' oz',s:(m.hi?kit(a)+' – '+kit(b):kit(a))}; }
+  if(m.k==='ratio'){ const a=oz/(m.n+1); return {b:frac(a)+' oz',s:'+ '+frac(oz-a)+' oz water (1:'+m.n+')'}; }
+  return {b:'',s:''};
+}
+function row(r,oz,cls){
+  const [g,id,ml,extra]=r, p=get(id), m=meth(p,ml); if(!p||!m) return '';
+  const a=amtFor(m,oz), danger=(p.warn||[]).some(w=>/NEVER|not for wool|Not for wool|Synthetics/i.test(w))&&id==='viperrenew';
+  let sub=extra||p.kind; let tags='';
+  if(id==='viperrenew') tags+='<span class="sh-tag">No marble · cover stainless</span>';
+  if(p.flag) tags+='<span class="sh-tag fu">See note</span>';
+  return '<button class="sh-row'+(danger?' warn':'')+(cls?' '+cls:'')+'" data-id="'+id+'" data-ml="'+esc(ml)+'"><span class="sh-n"><b>'+esc(p.name)+'</b><small>'+esc(sub)+'</small>'+tags+'</span><span class="sh-amt"><b>'+esc(a.b)+'</b><small>'+esc(a.s)+'</small></span></button>';
+}
+function rows(list,oz){
+  let h='',last='';
+  list.forEach(r=>{ if(r[0]!==last){ h+='<div class="sh-grp">'+esc(r[0])+'</div>'; last=r[0]; } h+=row(r,oz); });
+  return h;
+}
+function render(){
+  let h='<button class="ch-back" id="shBack">‹ Pick a different sprayer</button>';
+  if(eq==='bottle'){
+    h+='<div class="sh-head">'+SV.bottle+'<div><h2>32 oz pump sprayer</h2><small>Amounts for ONE full 32 oz bottle</small></div></div>';
+    h+='<div class="sh-steps"><div><b>1</b>Measure the product</div><div><b>2</b>Fill with water to the 32 oz line</div><div><b>3</b>Cap, shake, label it</div></div>';
+    h+=rows(BOTTLE,32);
+  } else if(eq==='hydro'){
+    h+='<div class="sh-head">'+SV.hydro+'<div><h2>Hydro-Force sprayer</h2><small>Amounts for ONE full 5 qt jug</small></div></div>';
+    h+='<div class="sh-seg"><button class="tipy '+(tip==='8'?'on':'')+'" data-tip="8">Yellow tip · 1:8</button><button class="'+(tip==='4'?'on':'')+'" data-tip="4">Tip out · 1:4</button></div>';
+    h+='<div class="sh-steps"><div><b>1</b>Product in the jug</div><div><b>2</b>Fill the jug with hot water</div><div><b>3</b>Mix, then spray at 400 PSI</div></div>';
+    h+='<div class="ch-fu" style="margin:0 0 4px"><b>Scoops or ounces?</b> Fusion’s scoop method: Black Label and 10K — 7 scoops per jug (yellow tip). Frog Nasty — 6–8 scoops, tip out. The ounces below are the label amounts. Tips are rated at 400 PSI.</div>';
+    h+=rows(tip==='8'?HY8:HY4,640);
+  } else if(eq==='portable'){
+    h+='<div class="sh-head">'+SV.portable+'<div><h2>Portable extractor</h2><small>Clean tank amounts for the size you fill</small></div></div>';
+    h+='<div class="ch-lbl" style="margin-top:4px">How many gallons are you putting in the clean tank?</div><div class="sh-seg">'+[2,5,8,10,15].map(g=>'<button data-tank="'+g+'" class="'+(g===tank?'on':'')+'">'+g+' gal</button>').join('')+'</div>';
+    h+='<div class="sh-grp">Clean (solution) tank — pick ONE</div>';
+    h+=row(['','tfr','Portable extractor','Fusion’s rinse · 1 oz per gallon'],tank*128);
+    h+=row(['','afr','Portable extractor','Rinse · 1–2 oz per gallon'],tank*128);
+    h+=row(['','blazin','Portable extractor','Heavy soil detergent · 1–2 oz per 5 gal'],tank*128);
+    h+='<div class="sh-grp">Waste (recovery) tank — EVERY job, EVERY dump</div>';
+    h+=row(['','defoam','Start of job','Into the empty waste tank before you start'],0,'waste');
+    h+='<div class="ch-alert"><b>⚠ Never in the clean tank:</b> defoamer, prespray, spotters or shampoo. Foam in the waste tank can wreck the vacuum motor.</div>';
+  }
+  $('#chSheet').innerHTML=h;
+}
+function show(which){
+  eq=which;
+  if(which==='more'){ $('#chEqWrap').hidden=true; $('.ch-top').hidden=false; $('#chList').hidden=false; return; }
+  render(); $('#chEqWrap').hidden=true; $('#chSheet').hidden=false; window.scrollTo({top:0});
+}
+function home(){ eq=null; $('#chSheet').hidden=true; $('#chDetail').hidden=true; $('.ch-top').hidden=true; $('#chList').hidden=true; $('#chCustom').hidden=true; $('#chEqWrap').hidden=false; window.scrollTo({top:0}); }
+$('#chEqWrap').addEventListener('click',e=>{ const t=e.target.closest('.eq-tile'); if(t) show(t.dataset.eq); });
+$('#chSheet').addEventListener('click',e=>{
+  if(e.target.closest('#shBack')) return home();
+  const tb=e.target.closest('[data-tip]'); if(tb){ tip=tb.dataset.tip; render(); return; }
+  const tk=e.target.closest('[data-tank]'); if(tk){ tank=+tk.dataset.tank; try{localStorage.setItem('fc_tank',tank)}catch(_){}; render(); return; }
+  const r=e.target.closest('.sh-row'); if(r){ FCChem.openAt(r.dataset.id,r.dataset.ml,eq==='bottle'?32:eq==='portable'?tank*128:null,eq); }
+});
+FCChem.home=home; FCChem.sheet=()=>eq;
+document.addEventListener('fc:page',e=>{ if(e.detail==='dilution' && !window.__chDeep) home(); window.__chDeep=false; });
+})();
 </script>
 </body>
 </html>
